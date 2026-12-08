@@ -29,6 +29,7 @@ export const heroes: Hero[] = [
     { name: 'Genji', type: DPS, portrait: 'genji' },
     { name: 'Hanzo', type: DPS, portrait: 'hanzo' },
     { name: 'Hazard', type: TANK, portrait: 'hazard' },
+    { name: 'Hudson', type: DPS, portrait: 'hudson' },
     { name: 'Illari', type: SUPPORT, portrait: 'illari' },
     { name: 'Jetpack Cat', type: SUPPORT, portrait: 'jetpack-cat' },
     { name: 'Junker Queen', type: TANK, portrait: 'junker-queen' },
