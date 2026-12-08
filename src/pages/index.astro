@@ -1,25 +1,8 @@
-<!DOCTYPE html>
-<html lang="es">
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Overwatch Roulette</title>
-
-    <link rel="icon" type="image/png" href="portraits/00.png">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="src/main.css">
-</head>
-
-<body
-    class="bg-gradient-to-b from-gray-500 to-gray-800 min-h-screen font-rubik text-white overflow-x-hidden flex flex-col">
-
+<BaseLayout title="Overwatch Roulette">
     <div class="flex-grow flex flex-col items-center justify-start py-8 px-4 w-full">
 
         <h1 class="text-center text-white font-bold text-4xl md:text-5xl py-4 uppercase mb-2 tracking-wider">Overwatch
@@ -60,13 +43,13 @@
 
                 <div id="portrait-border"
                     class="bg-gray-700 overflow-hidden rounded-xl shadow-2xl relative border-2 border-transparent transition-all duration-300 flex-shrink-0">
-                    <img id="hero-portrait" src="portraits/00.png" alt="Hero Portrait"
-                        class="w-full h-full object-cover relative z-10 transition-opacity duration-200">
+                    <img id="hero-portrait" src="/portraits/00.png" alt="Hero Portrait"
+                        class="w-full h-full object-cover relative z-10 transition-opacity duration-200" />
                 </div>
 
                 <div class="flex-1 flex justify-start pl-4 sm:pl-8 md:pl-12">
                     <button id="launch-btn" title="Barajar"
-                        class="stopped ow-orange-bg w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center text-white hover:brightness-110 transition-all duration-200 transform hover:scale-105 shadow-xl">
+                        class="stopped ow-orange-bg w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center text-white hover:brightness-110 transition-all duration-200 transform hover:scale-105 shadow-xl cursor-pointer">
                     </button>
                 </div>
 
@@ -80,7 +63,7 @@
 
             <div class="flex justify-center mt-4 mb-8">
                 <button id="clean-selected-btn"
-                    class="hidden ow-orange-bg hover:brightness-110 text-white font-bold py-2 px-6 rounded-full shadow-lg transition-all duration-200 transform hover:scale-105">
+                    class="hidden ow-orange-bg hover:brightness-110 text-white font-bold py-2 px-6 rounded-full shadow-lg transition-all duration-200 transform hover:scale-105 cursor-pointer">
                     CLEAN SELECTED
                 </button>
             </div>
@@ -88,16 +71,5 @@
 
     </div>
 
-    <div
-        class="p-3 text-gray-700 text-center bg-white shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] w-full mt-auto relative z-50">
-        Created by <a class="underline hover:text-blue-500 font-medium"
-            href="https://github.com/formatocd/overwatch-roulette" target="_blank">Carlos Durán</a> (<a
-            class="underline hover:text-blue-500 font-medium" href="https://twitter.com/frostylogan"
-            target="_blank">FrostyLogan</a>)
-    </div>
-
-    <script defer src="src/heroes.js"></script>
-    <script defer src="src/main.js"></script>
-</body>
-
-</html>
+    <script src="../scripts/roulette.ts"></script>
+</BaseLayout>

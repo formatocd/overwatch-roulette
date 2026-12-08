@@ -1,24 +1,12 @@
-<!DOCTYPE html>
-<html lang="es">
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Overwatch Roulette - OBS Dock</title>
-
-    <link rel="icon" type="image/png" href="portraits/00.png">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="src/main.css">
-</head>
-
-<body class="bg-[#1f1f23] min-h-screen font-rubik text-white p-3 select-none flex flex-col gap-3">
-
+<BaseLayout
+    title="Overwatch Roulette - OBS Dock"
+    bodyClass="bg-[#1f1f23] min-h-screen font-rubik text-white p-3 select-none flex flex-col gap-3"
+    showFooter={false}
+>
     <div class="flex items-center justify-between border-b border-white/10 pb-2">
         <span class="text-xs font-bold uppercase tracking-widest text-orange-400">OW Roulette</span>
         <span id="dock-status" class="text-[11px] text-gray-400">Listo</span>
@@ -56,8 +44,8 @@
 
     <div id="dock-result"
         class="hidden mt-auto bg-black/40 border border-white/10 rounded-lg p-2 flex items-center gap-3">
-        <img id="dock-result-img" src="portraits/00.png" alt=""
-            class="w-10 h-10 rounded-md object-cover border border-orange-600 flex-shrink-0">
+        <img id="dock-result-img" src="/portraits/00.png" alt=""
+            class="w-10 h-10 rounded-md object-cover border border-orange-600 flex-shrink-0" />
         <div class="min-w-0">
             <span class="block text-[10px] uppercase tracking-wider text-gray-400">Último resultado</span>
             <span id="dock-result-name" class="block text-sm font-bold text-white truncate">Unknown</span>
@@ -75,13 +63,13 @@
 
         const statusEl = document.getElementById('dock-status');
         const resultBox = document.getElementById('dock-result');
-        const resultImg = document.getElementById('dock-result-img');
+        const resultImg = document.getElementById('dock-result-img') as HTMLImageElement | null;
         const resultName = document.getElementById('dock-result-name');
 
-        const sendCommand = (payload) => {
+        const sendCommand = (payload: Record<string, unknown>) => {
             const msg = {
                 ...payload,
-                id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+                id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
             };
 
             if (channel) {
@@ -94,14 +82,16 @@
             }
         };
 
-        const handleResult = (data) => {
+        const handleResult = (data: { type?: string; hero?: { name: string; portrait: string } } | null) => {
             if (!data || data.type !== 'result' || !data.hero) return;
-            resultImg.src = `portraits/${data.hero.portrait}.png`;
-            resultName.textContent = data.hero.name;
-            resultBox.classList.remove('hidden');
-            statusEl.textContent = 'Listo';
-            statusEl.classList.remove('text-orange-400');
-            statusEl.classList.add('text-gray-400');
+            if (resultImg) resultImg.src = `/portraits/${data.hero.portrait}.png`;
+            if (resultName) resultName.textContent = data.hero.name;
+            resultBox?.classList.remove('hidden');
+            if (statusEl) {
+                statusEl.textContent = 'Listo';
+                statusEl.classList.remove('text-orange-400');
+                statusEl.classList.add('text-gray-400');
+            }
         };
 
         if (channel) {
@@ -118,30 +108,34 @@
             }
         });
 
-        document.querySelectorAll('.dock-spin-btn').forEach(btn => {
+        document.querySelectorAll<HTMLElement>('.dock-spin-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                const role = parseInt(btn.dataset.role, 10);
-                statusEl.textContent = 'Girando...';
-                statusEl.classList.remove('text-gray-400');
-                statusEl.classList.add('text-orange-400');
+                const role = parseInt(btn.dataset.role || '0', 10);
+                if (statusEl) {
+                    statusEl.textContent = 'Girando...';
+                    statusEl.classList.remove('text-gray-400');
+                    statusEl.classList.add('text-orange-400');
+                }
                 sendCommand({ type: 'spin', role });
             });
         });
 
-        document.getElementById('dock-hide-btn').addEventListener('click', () => {
-            statusEl.textContent = 'Oculto';
-            statusEl.classList.remove('text-orange-400');
-            statusEl.classList.add('text-gray-400');
+        document.getElementById('dock-hide-btn')?.addEventListener('click', () => {
+            if (statusEl) {
+                statusEl.textContent = 'Oculto';
+                statusEl.classList.remove('text-orange-400');
+                statusEl.classList.add('text-gray-400');
+            }
             sendCommand({ type: 'hide' });
         });
 
-        document.getElementById('dock-show-btn').addEventListener('click', () => {
-            statusEl.textContent = 'Visible';
-            statusEl.classList.remove('text-orange-400');
-            statusEl.classList.add('text-gray-400');
+        document.getElementById('dock-show-btn')?.addEventListener('click', () => {
+            if (statusEl) {
+                statusEl.textContent = 'Visible';
+                statusEl.classList.remove('text-orange-400');
+                statusEl.classList.add('text-gray-400');
+            }
             sendCommand({ type: 'show' });
         });
     </script>
-</body>
-
-</html>
+</BaseLayout>

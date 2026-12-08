@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-08
+### Changed
+- **Breaking:** Migrated project architecture from plain HTML/CDN to **Astro 5 + Tailwind CSS v4 + TypeScript**
+- **Breaking:** Clean routes (`/stream`, `/dock`, `/help`) replacing `.html` URLs
+- Updated `Dockerfile` to multi-stage build (`node:22-alpine` → `nginx:alpine`) and `vercel.json` for Astro
+- Updated `/help` to reference the new clean routes
+
 ## [2.7.0] - 2026-12-08
 ### Added
 - New OBS Custom Browser Dock view (`dock.html`) to spin by role and toggle overlay visibility in real time
