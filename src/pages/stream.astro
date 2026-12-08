@@ -1,35 +1,13 @@
-<!DOCTYPE html>
-<html lang="es">
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Overwatch Roulette - Stream</title>
-
-    <link rel="icon" type="image/png" href="portraits/00.png">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="src/main.css">
-    <style>
-        html,
-        body {
-            background: transparent !important;
-            background-color: transparent !important;
-        }
-
-        .stream-text-shadow {
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-        }
-    </style>
-</head>
-
-<body class="h-screen w-screen bg-transparent font-rubik text-white overflow-hidden flex items-center justify-center">
-
+<BaseLayout
+    title="Overwatch Roulette - Stream"
+    bodyClass="h-screen w-screen bg-transparent font-rubik text-white overflow-hidden flex items-center justify-center"
+    transparent={true}
+    showFooter={false}
+>
     <div id="role-filter-wrapper"
         class="hidden flex flex-col items-center justify-center gap-4 select-none transition-opacity duration-300">
         <div class="flex flex-row items-center justify-center gap-3 sm:gap-4">
@@ -64,14 +42,11 @@
 
         <div id="portrait-border"
             class="bg-gray-700 overflow-hidden rounded-xl shadow-2xl relative border-2 border-transparent transition-all duration-300 flex-shrink-0">
-            <img id="hero-portrait" src="portraits/00.png" alt="Hero Portrait"
-                class="w-full h-full object-cover relative z-10 transition-opacity duration-200">
+            <img id="hero-portrait" src="/portraits/00.png" alt="Hero Portrait"
+                class="w-full h-full object-cover relative z-10 transition-opacity duration-200" />
         </div>
 
     </div>
 
-    <script defer src="src/heroes.js"></script>
-    <script defer src="src/stream.js"></script>
-</body>
-
-</html>
+    <script src="../scripts/stream.ts"></script>
+</BaseLayout>

@@ -1,6 +1,14 @@
+import { TANK, DPS, SUPPORT, heroes, type Hero } from '../data/heroes';
+
+interface DockCommand {
+    type: 'spin' | 'hide' | 'show';
+    role?: number | string;
+    id?: string;
+}
+
 const params = new URLSearchParams(window.location.search);
 
-const parseRole = (value) => {
+const parseRole = (value: string | null): number => {
     if (!value) return 0;
     const normalized = value.trim().toLowerCase();
     if (normalized === '1' || normalized === 'tank') return TANK;
@@ -12,8 +20,8 @@ const parseRole = (value) => {
 const showFilter = ['true', '1', 'yes'].includes((params.get('filter') || '').trim().toLowerCase());
 const dockMode = ['true', '1', 'yes'].includes((params.get('dock') || '').trim().toLowerCase());
 let currentRoleFilter = parseRole(params.get('role'));
-const spinDurationMs = Math.max(300, parseInt(params.get('duration'), 10) || 1500);
-const hideAfterMs = parseInt(params.get('hideAfter'), 10) || 0;
+const spinDurationMs = Math.max(300, parseInt(params.get('duration') || '', 10) || 1500);
+const hideAfterMs = parseInt(params.get('hideAfter') || '', 10) || 0;
 const excludedSet = new Set(
     (params.get('exclude') || '')
         .split(',')
@@ -21,7 +29,7 @@ const excludedSet = new Set(
         .filter(Boolean)
 );
 
-const getValidHeroes = (role) => {
+const getValidHeroes = (role: number): Hero[] => {
     return heroes.filter(hero => {
         const matchesRole = role === 0 || hero.type === role;
         const isExcluded = excludedSet.has(hero.portrait.toLowerCase()) || excludedSet.has(hero.name.toLowerCase());
@@ -31,10 +39,10 @@ const getValidHeroes = (role) => {
 
 let validHeroes = getValidHeroes(currentRoleFilter);
 
-const preloadedImages = {};
+const preloadedImages: Record<string, string> = {};
 heroes.forEach(hero => {
     const img = new Image();
-    img.src = `portraits/${hero.portrait}.png`;
+    img.src = `/portraits/${hero.portrait}.png`;
     preloadedImages[hero.portrait] = img.src;
 });
 
@@ -45,22 +53,22 @@ const obsChannel = typeof BroadcastChannel !== 'undefined'
     ? new BroadcastChannel(CHANNEL_NAME)
     : null;
 
-let lastCommandId = null;
-let currentHero = null;
-let spinTimeoutId;
-let stopTimeoutId;
-let hideTimeoutId;
+let lastCommandId: string | null = null;
+let currentHero: Hero | null = null;
+let spinTimeoutId: number | undefined;
+let stopTimeoutId: number | undefined;
+let hideTimeoutId: number | undefined;
 let isSpinning = false;
 let isStopping = false;
 let currentDelay = 50;
 let lastHeroIndex = -1;
 
-const publishResult = (hero) => {
+const publishResult = (hero: Hero | null) => {
     if (!hero) return;
     const msg = {
         type: 'result',
         hero: { name: hero.name, portrait: hero.portrait, type: hero.type },
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     };
     if (obsChannel) {
         obsChannel.postMessage(msg);
@@ -83,13 +91,14 @@ const selectHero = () => {
 
     const hero = validHeroes[randomIndex];
     currentHero = hero;
+
     const heroName = document.getElementById('hero-name');
-    const heroPortrait = document.getElementById('hero-portrait');
+    const heroPortrait = document.getElementById('hero-portrait') as HTMLImageElement | null;
     const portraitBorder = document.getElementById('portrait-border');
 
-    heroName.textContent = hero.name;
-    heroPortrait.src = preloadedImages[hero.portrait];
-    portraitBorder.classList.add('border-orange-600/50');
+    if (heroName) heroName.textContent = hero.name;
+    if (heroPortrait) heroPortrait.src = preloadedImages[hero.portrait];
+    portraitBorder?.classList.add('border-orange-600/50');
 };
 
 const setFinalStyles = () => {
@@ -97,14 +106,14 @@ const setFinalStyles = () => {
     const nameSpan = document.getElementById('hero-name');
     const portraitBorder = document.getElementById('portrait-border');
 
-    nameContainer.classList.remove('bg-black/60');
-    nameContainer.classList.add('bg-orange-600', 'rounded-xl', 'shadow-lg', 'transform', 'scale-110');
+    nameContainer?.classList.remove('bg-black/60');
+    nameContainer?.classList.add('bg-orange-600', 'rounded-xl', 'shadow-lg', 'transform', 'scale-110');
 
-    nameSpan.classList.remove('text-orange-400', 'text-gray-400');
-    nameSpan.classList.add('text-white');
+    nameSpan?.classList.remove('text-orange-400', 'text-gray-400');
+    nameSpan?.classList.add('text-white');
 
-    portraitBorder.classList.remove('border-transparent', 'border-orange-600/50');
-    portraitBorder.classList.add('border-orange-600', 'ring-4', 'ring-orange-600/40');
+    portraitBorder?.classList.remove('border-transparent', 'border-orange-600/50');
+    portraitBorder?.classList.add('border-orange-600', 'ring-4', 'ring-orange-600/40');
 };
 
 const clearFinalStyles = () => {
@@ -113,31 +122,31 @@ const clearFinalStyles = () => {
     const nameSpan = document.getElementById('hero-name');
     const portraitBorder = document.getElementById('portrait-border');
 
-    wrapper.classList.remove('hidden', 'opacity-0');
-    wrapper.classList.add('opacity-100');
+    wrapper?.classList.remove('hidden', 'opacity-0');
+    wrapper?.classList.add('opacity-100');
 
-    nameContainer.classList.remove('bg-orange-600', 'shadow-lg', 'transform', 'scale-110');
-    nameContainer.classList.add('bg-black/60', 'rounded-xl');
+    nameContainer?.classList.remove('bg-orange-600', 'shadow-lg', 'transform', 'scale-110');
+    nameContainer?.classList.add('bg-black/60', 'rounded-xl');
 
-    nameSpan.classList.remove('text-white', 'text-gray-400');
-    nameSpan.classList.add('text-orange-400');
+    nameSpan?.classList.remove('text-white', 'text-gray-400');
+    nameSpan?.classList.add('text-orange-400');
 
-    portraitBorder.classList.remove('border-orange-600', 'ring-4', 'ring-orange-600/40');
-    portraitBorder.classList.add('border-transparent');
+    portraitBorder?.classList.remove('border-orange-600', 'ring-4', 'ring-orange-600/40');
+    portraitBorder?.classList.add('border-transparent');
 };
 
 const hideOverlay = () => {
-    clearTimeout(hideTimeoutId);
+    window.clearTimeout(hideTimeoutId);
     const wrapper = document.getElementById('stream-wrapper');
-    wrapper.classList.remove('opacity-100');
-    wrapper.classList.add('opacity-0');
+    wrapper?.classList.remove('opacity-100');
+    wrapper?.classList.add('opacity-0');
 };
 
 const showOverlay = () => {
-    clearTimeout(hideTimeoutId);
+    window.clearTimeout(hideTimeoutId);
     const wrapper = document.getElementById('stream-wrapper');
-    wrapper.classList.remove('hidden', 'opacity-0');
-    wrapper.classList.add('opacity-100');
+    wrapper?.classList.remove('hidden', 'opacity-0');
+    wrapper?.classList.add('opacity-100');
 };
 
 const spin = () => {
@@ -153,49 +162,49 @@ const spin = () => {
             publishResult(currentHero);
 
             if (hideAfterMs > 0) {
-                hideTimeoutId = setTimeout(hideOverlay, hideAfterMs);
+                hideTimeoutId = window.setTimeout(hideOverlay, hideAfterMs);
             }
             return;
         }
     }
 
-    spinTimeoutId = setTimeout(spin, currentDelay);
+    spinTimeoutId = window.setTimeout(spin, currentDelay);
 };
 
 const startRoulette = () => {
     validHeroes = getValidHeroes(currentRoleFilter);
     if (validHeroes.length === 0) return;
 
-    clearTimeout(spinTimeoutId);
-    clearTimeout(stopTimeoutId);
-    clearTimeout(hideTimeoutId);
+    window.clearTimeout(spinTimeoutId);
+    window.clearTimeout(stopTimeoutId);
+    window.clearTimeout(hideTimeoutId);
 
     isSpinning = true;
     isStopping = false;
     currentDelay = 50;
     lastHeroIndex = -1;
 
-    document.getElementById('role-filter-wrapper').classList.add('hidden');
+    document.getElementById('role-filter-wrapper')?.classList.add('hidden');
     clearFinalStyles();
     spin();
 
-    stopTimeoutId = setTimeout(() => {
+    stopTimeoutId = window.setTimeout(() => {
         isStopping = true;
     }, spinDurationMs);
 };
 
 const showRoleFilter = () => {
-    clearTimeout(spinTimeoutId);
-    clearTimeout(stopTimeoutId);
-    clearTimeout(hideTimeoutId);
+    window.clearTimeout(spinTimeoutId);
+    window.clearTimeout(stopTimeoutId);
+    window.clearTimeout(hideTimeoutId);
     isSpinning = false;
     isStopping = false;
 
-    document.getElementById('stream-wrapper').classList.add('hidden');
-    document.getElementById('role-filter-wrapper').classList.remove('hidden');
+    document.getElementById('stream-wrapper')?.classList.add('hidden');
+    document.getElementById('role-filter-wrapper')?.classList.remove('hidden');
 };
 
-const handleDockCommand = (cmd) => {
+const handleDockCommand = (cmd: DockCommand | null) => {
     if (!cmd || !cmd.type) return;
     if (cmd.id && cmd.id === lastCommandId) return;
     lastCommandId = cmd.id || null;
@@ -211,49 +220,47 @@ const handleDockCommand = (cmd) => {
 };
 
 if (obsChannel) {
-    obsChannel.addEventListener('message', (ev) => handleDockCommand(ev.data));
+    obsChannel.addEventListener('message', (ev) => handleDockCommand(ev.data as DockCommand));
 }
 
 window.addEventListener('storage', (ev) => {
     if (ev.key === STORAGE_CMD_KEY && ev.newValue) {
         try {
-            handleDockCommand(JSON.parse(ev.newValue));
+            handleDockCommand(JSON.parse(ev.newValue) as DockCommand);
         } catch {
             // Ignore malformed JSON
         }
     }
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-    const roleFilterWrapper = document.getElementById('role-filter-wrapper');
-    const streamWrapper = document.getElementById('stream-wrapper');
+const roleFilterWrapper = document.getElementById('role-filter-wrapper');
+const streamWrapper = document.getElementById('stream-wrapper');
 
-    document.querySelectorAll('.stream-role-btn').forEach(btn => {
-        btn.addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            currentRoleFilter = parseInt(ev.currentTarget.dataset.typeid, 10);
-            roleFilterWrapper.classList.add('hidden');
-            streamWrapper.classList.remove('hidden');
-            startRoulette();
-        });
+document.querySelectorAll<HTMLElement>('.stream-role-btn').forEach(btn => {
+    btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const target = ev.currentTarget as HTMLElement;
+        currentRoleFilter = parseInt(target.dataset.typeid || '0', 10);
+        roleFilterWrapper?.classList.add('hidden');
+        streamWrapper?.classList.remove('hidden');
+        startRoulette();
     });
+});
 
-    if (dockMode) {
-        streamWrapper.classList.add('opacity-0');
-    } else if (showFilter) {
+if (dockMode) {
+    streamWrapper?.classList.add('opacity-0');
+} else if (showFilter) {
+    showRoleFilter();
+} else {
+    startRoulette();
+}
+
+document.body.addEventListener('click', () => {
+    if (isSpinning || (roleFilterWrapper && !roleFilterWrapper.classList.contains('hidden'))) return;
+
+    if (showFilter) {
         showRoleFilter();
     } else {
         startRoulette();
     }
-
-    // Al hacer clic una vez detenida: vuelve al filtro (si filter=true) o relanza directamente
-    document.body.addEventListener('click', () => {
-        if (isSpinning || !roleFilterWrapper.classList.contains('hidden')) return;
-
-        if (showFilter) {
-            showRoleFilter();
-        } else {
-            startRoulette();
-        }
-    });
 });

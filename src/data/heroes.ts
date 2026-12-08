@@ -1,8 +1,16 @@
-const TANK = 1;
-const DPS = 2;
-const SUPPORT = 3;
+export const TANK = 1;
+export const DPS = 2;
+export const SUPPORT = 3;
 
-const heroes = [
+export type HeroRole = typeof TANK | typeof DPS | typeof SUPPORT;
+
+export interface Hero {
+    name: string;
+    type: HeroRole;
+    portrait: string;
+}
+
+export const heroes: Hero[] = [
     { name: 'Ana', type: SUPPORT, portrait: 'ana' },
     { name: 'Anran', type: DPS, portrait: 'anran' },
     { name: 'Ashe', type: DPS, portrait: 'ashe' },
@@ -56,5 +64,5 @@ const heroes = [
     { name: 'Wrecking Ball', type: TANK, portrait: 'wrecking-ball' },
     { name: 'Wuyang', type: SUPPORT, portrait: 'wuyang' },
     { name: 'Zarya', type: TANK, portrait: 'zarya' },
-    { name: 'Zenyatta', type: SUPPORT, portrait: 'zenyatta' }
+    { name: 'Zenyatta', type: SUPPORT, portrait: 'zenyatta' },
 ];
