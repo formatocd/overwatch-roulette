@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+    title: string;
+    bodyClass?: string;
+    lang?: string;
+    transparent?: boolean;
+    showFooter?: boolean;
+}
+
+const {
+    title,
+    bodyClass = 'bg-gradient-to-b from-gray-500 to-gray-800 min-h-screen font-rubik text-white overflow-x-hidden flex flex-col',
+    lang = 'es',
+    transparent = false,
+    showFooter = true,
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+
+    <link rel="icon" type="image/png" href="/portraits/00.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet" />
+
+    {transparent && (
+        <style is:global>
+            html,
+            body {
+                background: transparent !important;
+                background-color: transparent !important;
+            }
+        </style>
+    )}
+</head>
+
+<body class={bodyClass}>
+    <slot />
+    {showFooter && <Footer />}
+</body>
+
+</html>
