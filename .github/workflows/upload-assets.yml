@@ -15,17 +15,28 @@ jobs:
       - name: Descargar el código
         uses: actions/checkout@v4
 
-      # (Opcional) Si necesitas compilar algo antes de empaquetarlo, pon esos pasos aquí
-      # - name: Instalar dependencias y compilar
-      #   run: |
-      #     npm install
-      #     npm run build
+      - name: Instalar pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
 
-      - name: Crear archivo ZIP con ficheros específicos
-        # El comando 'zip -r' empaqueta de forma recursiva. 
-        # Pon el nombre del zip final, seguido de los archivos o carpetas que quieras incluir.
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Instalar dependencias y compilar
         run: |
-          zip -r overwatch-roulette-${{ github.event.release.tag_name }}.zip public/ src/ index.html README.es.md readme.md CHANGELOG.md
+          pnpm install --frozen-lockfile
+          pnpm run build
+
+      - name: Crear archivo ZIP con el build compilado
+        run: |
+          for f in README.md readme.md README.es.md readme.es.md CHANGELOG.md; do
+            [ -f "$f" ] && cp "$f" dist/
+          done
+          (cd dist && zip -r ../overwatch-roulette-${{ github.event.release.tag_name }}.zip .)
 
       - name: Subir el ZIP a la Release de GitHub
         uses: softprops/action-gh-release@v2

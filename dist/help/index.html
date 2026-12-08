@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="es"> <head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Overwatch Roulette - Guía OBS</title><link rel="icon" type="image/png" href="/portraits/00.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/dock.7ZySJGmE.css"></head> <body class="bg-gradient-to-b from-gray-500 to-gray-800 min-h-screen font-rubik text-white overflow-x-hidden flex flex-col">  <div class="flex-grow w-full max-w-4xl mx-auto py-8 px-4 sm:px-6"> <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8"> <div> <h1 class="text-3xl md:text-4xl font-bold uppercase tracking-wider">Overwatch Roulette</h1> <p data-i18n="subtitle" class="text-orange-400 font-medium uppercase tracking-widest text-sm mt-1">
+Guía de uso y configuración en OBS
+</p> </div> <div class="flex items-center gap-2 self-start sm:self-auto"> <div class="flex bg-black/30 rounded-lg p-1 border border-white/10" role="group" aria-label="Language"> <button id="lang-es" type="button" class="lang-btn px-3 py-1 rounded-md text-xs font-bold uppercase transition-all cursor-pointer">
+ES
+</button> <button id="lang-en" type="button" class="lang-btn px-3 py-1 rounded-md text-xs font-bold uppercase transition-all cursor-pointer">
+EN
+</button> </div> <a href="/" data-i18n="backLink" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-4 py-2 rounded-lg transition-all duration-200 text-sm">
+← Volver a la ruleta
+</a> </div> </div> <!-- Cómo funciona --> <section class="bg-black/30 rounded-xl p-6 mb-6 border border-white/10 shadow-xl"> <h2 data-i18n="howTitle" class="text-xl font-bold uppercase tracking-wide border-b-2 border-orange-600 pb-2 mb-4">
+Cómo funciona
+</h2> <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-gray-200 text-sm leading-relaxed"> <div class="bg-white/5 rounded-lg p-4"> <h3 data-i18n="mainViewTitle" class="font-bold text-white uppercase text-sm mb-2">Vista principal
+</h3> <p data-i18n-html="mainViewDesc" class="mb-2">
+Ideal para usar en el navegador. Permite filtrar por rol (<strong>All</strong>,
+<strong>Tank</strong>, <strong>DPS</strong>, <strong>Support</strong>), excluir héroes
+                        haciendo clic sobre sus retratos y controlar manualmente cuándo empieza y cuándo frena la
+                        ruleta.
+</p> <a href="https://overwatch-roulette.vercel.app/" target="_blank" class="text-orange-400 hover:underline break-all text-xs">
+https://overwatch-roulette.vercel.app/
+</a> </div> <div class="bg-white/5 rounded-lg p-4"> <h3 data-i18n="streamViewTitle" class="font-bold text-white uppercase text-sm mb-2">Vista para
+                        Stream (OBS)</h3> <p data-i18n-html="streamViewDesc" class="mb-2">
+Diseñada como overlay transparente. Muestra únicamente el <strong>nombre</strong> y el
+<strong>retrato</strong> centrados vertical y horizontalmente, y arranca automáticamente al
+                        cargar la página (o bajo demanda desde el Dock).
+</p> <a href="https://overwatch-roulette.vercel.app/stream" target="_blank" class="text-orange-400 hover:underline break-all text-xs">
+https://overwatch-roulette.vercel.app/stream
+</a> </div> <div class="bg-white/5 rounded-lg p-4 border border-orange-600/40"> <h3 data-i18n="dockViewTitle" class="font-bold text-white uppercase text-sm mb-2">Panel de control
+                        (OBS Dock)</h3> <p data-i18n-html="dockViewDesc" class="mb-2">
+Panel acoplable dentro de OBS (invisible para el directo) para lanzar la ruleta con un clic por
+                        rol, mostrar u ocultar el overlay y ver el último héroe seleccionado.
+</p> <a href="https://overwatch-roulette.vercel.app/dock" target="_blank" class="text-orange-400 hover:underline break-all text-xs">
+https://overwatch-roulette.vercel.app/dock
+</a> </div> </div> </section> <!-- Generador interactivo de URL --> <section class="bg-black/30 rounded-xl p-6 mb-6 border border-white/10 shadow-xl"> <h2 data-i18n="builderTitle" class="text-xl font-bold uppercase tracking-wide border-b-2 border-orange-600 pb-2 mb-4">
+Generador de URL para OBS
+</h2> <p data-i18n="builderDesc" class="text-gray-300 text-sm mb-4">
+Personaliza las opciones y copia la URL resultante para pegarla directamente en tu Fuente de Navegador
+                de OBS.
+</p> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5 text-sm"> <label class="flex items-center gap-3 bg-white/5 p-3 rounded-lg cursor-pointer sm:col-span-2"> <input id="opt-dock" type="checkbox" class="w-4 h-4 accent-orange-600 rounded cursor-pointer"> <span> <strong data-i18n="optDockLabel" class="text-white">Controlar desde el Panel de OBS
+                            (Dock)</strong> <span data-i18n-html="optDockHint" class="block text-xs text-gray-300">Activa
+<code>dock=true</code> para que el overlay arranque oculto esperando órdenes desde
+<code>/dock</code>.</span> </span> </label> <label id="filter-opt-wrapper" class="flex items-center gap-3 bg-white/5 p-3 rounded-lg cursor-pointer sm:col-span-2"> <input id="opt-filter" type="checkbox" class="w-4 h-4 accent-orange-600 rounded cursor-pointer"> <span> <strong data-i18n="optFilterLabel" class="text-white">Mostrar selector de roles antes de
+                            girar</strong> <span data-i18n-html="optFilterHint" class="block text-xs text-gray-300">Activa
+<code>filter=true</code> para elegir el rol desde "Interactuar" en OBS antes de lanzar la
+                            ruleta.</span> </span> </label> <div id="role-select-wrapper" class="flex flex-col gap-1"> <label for="opt-role" data-i18n="optRoleLabel" class="text-gray-200 font-medium">Rol fijo</label> <select id="opt-role" class="bg-gray-800 border border-white/20 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-orange-500"> <option value="" data-i18n="optRoleAll">Todos (All)</option> <option value="tank">Tank</option> <option value="dps">DPS</option> <option value="support">Support</option> </select> </div> <div class="flex flex-col gap-1"> <label for="opt-duration" data-i18n="optDurationLabel" class="text-gray-200 font-medium">Duración de
+                        giro rápido (ms)</label> <input id="opt-duration" type="number" min="300" step="100" value="1500" class="bg-gray-800 border border-white/20 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-orange-500"> </div> <div class="flex flex-col gap-1"> <label for="opt-hide" data-i18n="optHideLabel" class="text-gray-200 font-medium">Auto-ocultar al
+                        terminar (ms)</label> <input id="opt-hide" type="number" min="0" step="500" value="0" data-i18n-placeholder="optHidePlaceholder" placeholder="0 = no ocultar" class="bg-gray-800 border border-white/20 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-orange-500"> <span data-i18n="optHideHint" class="text-xs text-gray-400">0 = permanece visible hasta ocultar la
+                        fuente</span> </div> <div class="flex flex-col gap-1"> <label for="opt-exclude" data-i18n="optExcludeLabel" class="text-gray-200 font-medium">Excluir
+                        héroes (opcional)</label> <input id="opt-exclude" type="text" data-i18n-placeholder="optExcludePlaceholder" placeholder="Ej: mercy,moira,wrecking-ball" class="bg-gray-800 border border-white/20 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-orange-500"> <span data-i18n="optExcludeHint" class="text-xs text-gray-400">Separados por coma (nombre o slug
+                        del retrato)</span> </div> </div> <div class="bg-gray-900/80 border border-orange-600/50 rounded-lg p-3 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center"> <code id="generated-url" class="flex-grow text-orange-300 text-xs sm:text-sm break-all select-all">https://overwatch-roulette.vercel.app/stream</code> <div class="flex gap-2 flex-shrink-0"> <button id="copy-url-btn" type="button" data-i18n="copyUrlBtn" class="ow-orange-bg hover:brightness-110 text-white font-bold text-xs uppercase px-4 py-2 rounded-lg transition-all cursor-pointer">
+Copiar URL
+</button> <a id="preview-url-btn" href="/stream" target="_blank" data-i18n="previewBtn" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs uppercase px-4 py-2 rounded-lg transition-all text-center">
+Probar
+</a> </div> </div> </section> <!-- Configuración paso a paso en OBS --> <section class="bg-black/30 rounded-xl p-6 mb-6 border border-white/10 shadow-xl"> <h2 data-i18n="obsTitle" class="text-xl font-bold uppercase tracking-wide border-b-2 border-orange-600 pb-2 mb-4">
+Configuración en OBS Studio
+</h2> <ol class="list-decimal list-inside space-y-3 text-gray-200 text-sm leading-relaxed mb-6"> <li data-i18n-html="obsStep1">En tu escena de OBS, pulsa <strong>+</strong> en <em>Fuentes</em> y
+                    añade una <strong>Fuente de navegador</strong> (<em>Browser Source</em>).</li> <li data-i18n-html="obsStep2">Deja desmarcada la casilla <strong>Archivo local</strong> y pega tu URL de
+<code>https://overwatch-roulette.vercel.app/stream</code>.</li> <li data-i18n-html="obsStep3">Establece un tamaño recomendado de <strong>450 × 450</strong> (o
+<strong>500 × 500</strong>) para que el efecto de escala y la sombra tengan margen suficiente.</li> <li data-i18n-html="obsStep4">Deja el campo <strong>CSS personalizado</strong> vacío: la página ya tiene
+                    fondo transparente nativo, no necesitas filtro de fondo croma.</li> <li> <span data-i18n="obsStep5Intro">Si usas el modo automático (sin Dock), marca estas dos casillas para
+                        que la ruleta gire cada vez que la muestres:</span> <ul class="list-disc list-inside ml-5 mt-1 text-gray-300"> <li data-i18n-html="obsStep5a"><strong>Apagar fuente cuando no sea visible</strong>
+(<em>Shutdown source when not visible</em>)</li> <li data-i18n-html="obsStep5b"><strong>Actualizar navegador cuando la escena se active</strong>
+(<em>Refresh browser when scene becomes active</em>)</li> </ul> </li> </ol> <!-- Modo Dock destacado --> <div class="bg-orange-600/15 rounded-lg p-4 border-l-4 border-orange-500 mb-4 text-sm"> <h3 data-i18n="modeDockTitle" class="font-bold text-white uppercase text-xs tracking-wider mb-2">
+Modo Panel de control / OBS Dock (Recomendado)
+</h3> <p data-i18n-html="modeDockIntro" class="text-gray-200 leading-relaxed mb-3">
+Permite lanzar la ruleta por rol con un solo clic directamente desde la interfaz de OBS, sin abrir
+                    ventanas emergentes ni mostrar botones en el directo.
+</p> <ol class="list-decimal list-inside space-y-1.5 text-gray-200 leading-relaxed"> <li data-i18n-html="modeDockStep1">En la <strong>Fuente de navegador</strong> usa la URL
+<code>https://overwatch-roulette.vercel.app/stream?dock=true</code> y déjala visible en
+                        la escena (arranca transparente esperando tus clics).</li> <li data-i18n-html="modeDockStep2">En el menú superior de OBS, ve a <em>Paneles → Paneles de
+                            navegador personalizados</em> (<em>Docks → Custom Browser Docks</em>).</li> <li data-i18n-html="modeDockStep3">Añade un panel llamado <strong>OW Roulette</strong> con la URL
+<code>https://overwatch-roulette.vercel.app/dock</code>, pulsa <strong>Aplicar</strong> y
+                        acóplalo donde prefieras.</li> <li data-i18n-html="modeDockStep4">Pulsa <strong>ALL</strong>, <strong>Tank</strong>,
+<strong>DPS</strong> o <strong>Support</strong> para girar al instante, o usa
+<strong>Mostrar / Ocultar</strong> para esconder el resultado.</li> </ol> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm"> <div class="bg-white/5 rounded-lg p-4 border-l-4 border-orange-600"> <h3 data-i18n="modeAutoTitle" class="font-bold text-white uppercase text-xs tracking-wider mb-2">
+Modo automático (Atajos / Stream Deck)</h3> <p data-i18n-html="modeAutoDesc" class="text-gray-300 leading-relaxed">
+Ve a <em>Ajustes → Atajos</em> en OBS y asigna una tecla para mostrar/ocultar la fuente. Cada
+                        vez que la muestres, girará sola. Puedes crear varias fuentes (una para Tank, otra para DPS y
+                        otra para Support) usando <code>?role=tank</code>, <code>?role=dps</code> y
+<code>?role=support</code>.
+</p> </div> <div class="bg-white/5 rounded-lg p-4 border-l-4 border-orange-600"> <h3 data-i18n-html="modeInteractiveTitle" class="font-bold text-white uppercase text-xs tracking-wider mb-2">Modo interactivo
+                        (<code>?filter=true</code>)</h3> <p data-i18n-html="modeInteractiveDesc" class="text-gray-300 leading-relaxed">
+Usa <code>?filter=true</code>, haz clic derecho en la fuente en OBS y selecciona
+<strong>Interactuar</strong>. Elige el rol deseado y el selector desaparecerá para lanzar la
+                        ruleta. Al terminar, otro clic en <em>Interactuar</em> vuelve a mostrar el selector para la
+                        siguiente ronda.
+</p> </div> </div> </section> <!-- Tabla de parámetros --> <section class="bg-black/30 rounded-xl p-6 mb-6 border border-white/10 shadow-xl"> <h2 data-i18n="paramsTitle" class="text-xl font-bold uppercase tracking-wide border-b-2 border-orange-600 pb-2 mb-4">
+Referencia de parámetros
+</h2> <div class="overflow-x-auto"> <table class="w-full text-left text-sm border-collapse"> <thead> <tr class="border-b border-white/20 text-orange-400 uppercase text-xs"> <th data-i18n="thParam" class="py-2 pr-4">Parámetro</th> <th data-i18n="thValues" class="py-2 pr-4">Valores</th> <th data-i18n="thDesc" class="py-2">Descripción</th> </tr> </thead> <tbody class="divide-y divide-white/10 text-gray-200"> <tr> <td class="py-3 pr-4 font-mono text-orange-300">dock</td> <td class="py-3 pr-4 font-mono text-xs">true | 1</td> <td data-i18n-html="paramDockDesc" class="py-3">Arranca el overlay oculto esperando órdenes
+                                desde <code>/dock</code> en OBS.</td> </tr> <tr> <td class="py-3 pr-4 font-mono text-orange-300">role</td> <td data-i18n-html="paramRoleVal" class="py-3 pr-4 font-mono text-xs">all | tank | dps |
+                                support<br>(o 0 | 1 | 2 | 3)</td> <td data-i18n-html="paramRoleDesc" class="py-3">Filtra los héroes disponibles por rol. Por
+                                defecto: <code>all</code>.</td> </tr> <tr> <td class="py-3 pr-4 font-mono text-orange-300">filter</td> <td class="py-3 pr-4 font-mono text-xs">true | 1</td> <td data-i18n="paramFilterDesc" class="py-3">Muestra primero el selector de roles antes de
+                                iniciar la ruleta.</td> </tr> <tr> <td class="py-3 pr-4 font-mono text-orange-300">duration</td> <td data-i18n="paramDurationVal" class="py-3 pr-4 font-mono text-xs">milisegundos (mín. 300)
+</td> <td data-i18n-html="paramDurationDesc" class="py-3">Tiempo de giro rápido antes de empezar a
+                                frenar. Por defecto: <code>1500</code>.</td> </tr> <tr> <td class="py-3 pr-4 font-mono text-orange-300">hideAfter</td> <td data-i18n="paramHideVal" class="py-3 pr-4 font-mono text-xs">milisegundos</td> <td data-i18n="paramHideDesc" class="py-3">Desvanece el resultado automáticamente tras el
+                                tiempo indicado al detenerse (por defecto permanece visible).</td> </tr> <tr> <td class="py-3 pr-4 font-mono text-orange-300">exclude</td> <td data-i18n="paramExcludeVal" class="py-3 pr-4 font-mono text-xs">lista separada por comas
+</td> <td data-i18n-html="paramExcludeDesc" class="py-3">Excluye héroes concretos de la tirada
+                                (ej. <code>exclude=mercy,moira</code>).</td> </tr> </tbody> </table> </div> </section> <!-- Ejemplos rápidos --> <section class="bg-black/30 rounded-xl p-6 mb-4 border border-white/10 shadow-xl"> <h2 data-i18n="examplesTitle" class="text-xl font-bold uppercase tracking-wide border-b-2 border-orange-600 pb-2 mb-4">
+Ejemplos listos para copiar
+</h2> <div class="space-y-3 text-xs sm:text-sm"> <div class="bg-white/5 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"> <div> <span data-i18n="exDockPanelTitle" class="font-semibold text-white block">Panel de control para
+                            OBS (Custom Browser Dock)</span> <code class="text-orange-300 break-all">https://overwatch-roulette.vercel.app/dock</code> </div> <button type="button" data-copy="https://overwatch-roulette.vercel.app/dock" data-i18n="copyBtn" class="quick-copy-btn self-start sm:self-center bg-white/10 hover:bg-orange-600 text-white font-semibold px-3 py-1.5 rounded transition-all cursor-pointer flex-shrink-0">
+Copiar
+</button> </div> <div class="bg-white/5 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"> <div> <span data-i18n="exDockOverlayTitle" class="font-semibold text-white block">Overlay controlado
+                            desde el Dock (Fuente de navegador)</span> <code class="text-orange-300 break-all">https://overwatch-roulette.vercel.app/stream?dock=true</code> </div> <button type="button" data-copy="https://overwatch-roulette.vercel.app/stream?dock=true" data-i18n="copyBtn" class="quick-copy-btn self-start sm:self-center bg-white/10 hover:bg-orange-600 text-white font-semibold px-3 py-1.5 rounded transition-all cursor-pointer flex-shrink-0">
+Copiar
+</button> </div> <div class="bg-white/5 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"> <div> <span data-i18n="ex1Title" class="font-semibold text-white block">Todos los héroes (arranque
+                            automático)</span> <code class="text-orange-300 break-all">https://overwatch-roulette.vercel.app/stream</code> </div> <button type="button" data-copy="https://overwatch-roulette.vercel.app/stream" data-i18n="copyBtn" class="quick-copy-btn self-start sm:self-center bg-white/10 hover:bg-orange-600 text-white font-semibold px-3 py-1.5 rounded transition-all cursor-pointer flex-shrink-0">
+Copiar
+</button> </div> <div class="bg-white/5 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"> <div> <span data-i18n="ex2Title" class="font-semibold text-white block">Solo Support y se oculta a los
+                            6 segundos</span> <code class="text-orange-300 break-all">https://overwatch-roulette.vercel.app/stream?role=support&amp;hideAfter=6000</code> </div> <button type="button" data-copy="https://overwatch-roulette.vercel.app/stream?role=support&hideAfter=6000" data-i18n="copyBtn" class="quick-copy-btn self-start sm:self-center bg-white/10 hover:bg-orange-600 text-white font-semibold px-3 py-1.5 rounded transition-all cursor-pointer flex-shrink-0">
+Copiar
+</button> </div> <div class="bg-white/5 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"> <div> <span data-i18n="ex3Title" class="font-semibold text-white block">Selector interactivo de rol
+                            antes de girar</span> <code class="text-orange-300 break-all">https://overwatch-roulette.vercel.app/stream?filter=true</code> </div> <button type="button" data-copy="https://overwatch-roulette.vercel.app/stream?filter=true" data-i18n="copyBtn" class="quick-copy-btn self-start sm:self-center bg-white/10 hover:bg-orange-600 text-white font-semibold px-3 py-1.5 rounded transition-all cursor-pointer flex-shrink-0">
+Copiar
+</button> </div> </div> </section> </div> <script type="module" src="/_astro/help.astro_astro_type_script_index_0_lang.BRS6ueH_.js"></script>  <footer class="p-3 text-gray-700 text-center bg-white shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] w-full mt-auto relative z-50">
+Created by <a class="underline hover:text-blue-500 font-medium" href="https://github.com/formatocd/overwatch-roulette" target="_blank">Carlos Durán</a> (<a class="underline hover:text-blue-500 font-medium" href="https://twitter.com/frostylogan" target="_blank">FrostyLogan</a>)
+</footer> </body></html>
