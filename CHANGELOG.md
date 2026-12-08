@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.0] - 2026-12-08
+### Added
+- New OBS Custom Browser Dock view (`dock.html`) to spin by role and toggle overlay visibility in real time
+- `?dock=true` parameter in `stream.html` to start hidden and listen for OBS Dock commands
+
+### Changed
+- Updated `help.html` with OBS Dock setup instructions, `dock` parameter reference, and URL builder support
+
 ## [2.6.0] - 2026-12-08
 ### Added
 - New stream view for OBS
